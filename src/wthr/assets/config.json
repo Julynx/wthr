@@ -1,0 +1,17 @@
+{
+  "forecast_url": "https://api.open-meteo.com/v1/forecast",
+  "geocoding_url": "https://geocoding-api.open-meteo.com/v1/search",
+  "request_timeout_seconds": 10,
+  "max_request_attempts": 3,
+  "initial_backoff_seconds": 0.5,
+  "update_interval_seconds": 3600,
+  "resize_poll_interval_seconds": 0.25,
+  "forecast_days": 8,
+  "terminal_size_fallback": [80, 24],
+  "night_start_hour": 20,
+  "night_end_hour": 8,
+  "log_directory_name": "wthr",
+  "log_file_name": "wthr.log",
+  "log_max_bytes": 1048576,
+  "log_backup_count": 3
+}

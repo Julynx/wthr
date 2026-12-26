@@ -9,41 +9,65 @@
 
 ## Installation
 
-> Create an [OpenWeatherMap](https://home.openweathermap.org/users/sign_up) account  and get a free API key. <br>You will be asked for the key the first time you run [wthr](https://github.com/Julynx/wthr).<br>
+> No account or API key is required. Weather and location data come from [Open-Meteo](https://open-meteo.com/).
 
-> Please note that [OpenWeatherMap](https://home.openweathermap.org) may take several minutes to activate newly created keys.<br>They will appear as invalid to [wthr](https://github.com/Julynx/wthr) during that time.
+Install directly from GitHub:
 
-1) Download the latest version of [wthr](https://github.com/Julynx/wthr) from this repository:
+```sh
+pip install git+https://github.com/Julynx/wthr.git
 ```
+
+Or install with `uv`:
+
+```sh
+uv tool install git+https://github.com/Julynx/wthr.git
+```
+
+Or install from a local clone:
+
+```sh
 git clone https://github.com/Julynx/wthr
 cd wthr
+pip install .
 ```
 
-2) Install the dependencies:
-```
-pip3 install geopy cursor requests
-```
+Uninstall with `pip uninstall wthr` or `uv tool uninstall wthr`.
 
-3) Run the following commands to install [wthr](https://github.com/Julynx/wthr) in your `/usr/bin/` directory:
-```
-sudo chmod +x wthr
-sudo cp wthr /usr/bin/
-```
-
-The program can now be ran from a terminal with the `wthr` command.
+The `wthr` command is now available in your terminal.
 <br><br>
 
 ## Usage
+
 ```
-  Displays weather information from openweathermap.
+  Displays weather information from Open-Meteo.
 
   Usage:           wthr [LOCATION] [OPTIONS] ...
   Example:         wthr Dubai
 
-  --mode=default   Equivalent to ommiting the '--mode' flag,
+  --mode=default   Equivalent to omitting the '--mode' flag,
   -d               shows the current weather for the location.
   --mode=forecast  Displays an 8-day forecast for the location,
   -f               including minimum and maximum temperatures.
   --verbose        Prints debug information whenever an API
-  -v               call fails due to a key error.
+  -v               call fails.
+  --help           Show this help message.
+  -h
 ```
+
+The current weather refreshes every 60 minutes. Terminal resizes are detected by polling the terminal size every 0.25 seconds, which works on Windows, Linux, and macOS.
+
+Logs and full error tracebacks are written to the platform log directory. The CLI prints the log file path when an error occurs.
+
+## Development
+
+```sh
+uv sync
+uv run wthr Dubai
+uv run pytest
+uv run ruff check .
+uv run ruff format --check .
+uv run bandit -r src
+uv run pip-audit
+```
+
+The integration tests in `tests/test_integration.py` require internet access to reach Open-Meteo.

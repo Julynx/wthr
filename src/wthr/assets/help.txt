@@ -1,0 +1,14 @@
+
+  Displays weather information from Open-Meteo.
+
+  Usage:           wthr [LOCATION] [OPTIONS] ...
+  Example:         wthr Dubai
+
+  --mode=default   Equivalent to omitting the '--mode' flag,
+  -d               shows the current weather for the location.
+  --mode=forecast  Displays an 8-day forecast for the location,
+  -f               including minimum and maximum temperatures.
+  --verbose        Prints debug information whenever an API
+  -v               call fails.
+  --help           Show this help message.
+  -h
